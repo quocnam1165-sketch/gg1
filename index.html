@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AC Milan - Ngôi Đền Huyền Thoại</title>
+    <style>
+        :root {
+            --milan-red: #c8102e;
+            --milan-black: #050505;
+            --gold: #d4af37;
+            --text-gray: #dddddd;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background-color: var(--milan-black);
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background: rgba(0,0,0,0.9);
+            padding: 15px 5%;
+            position: fixed;
+            width: 90%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--milan-red);
+        }
+
+        .logo-box { display: flex; align-items: center; gap: 10px; }
+        .logo-img { width: 40px; }
+        .logo-text { font-size: 22px; font-weight: bold; color: var(--milan-red); letter-spacing: 1px; }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), var(--milan-black)), 
+                        url('https://images.alphacoders.com/520/520448.jpg') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 4.5rem; margin: 0; text-transform: uppercase; color: #fff; text-shadow: 3px 3px 10px rgba(0,0,0,0.8); }
+        .hero p { font-size: 1.4rem; color: var(--gold); letter-spacing: 2px; }
+
+        /* Trophy Bar */
+        .trophy-bar {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            padding: 40px;
+            background: #111;
+            border-bottom: 1px solid #222;
+        }
+        .trophy-item { text-align: center; }
+        .trophy-item img { width: 50px; margin-bottom: 10px; filter: drop-shadow(0 0 5px var(--gold)); }
+        .trophy-item span { display: block; font-size: 1.8rem; font-weight: bold; color: var(--gold); }
+
+        /* Legends Grid */
+        .legends-container { padding: 80px 10%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 60px; text-transform: uppercase; border-left: 5px solid var(--milan-red); padding-left: 15px; display: inline-block; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            background: #151515;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.4s ease;
+            border: 1px solid #222;
+            position: relative;
+        }
+
+        .card:hover { transform: translateY(-15px); border-color: var(--milan-red); }
+        .card-img { height: 420px; background-size: cover; background-position: top center; filter: grayscale(30%); transition: 0.5s; }
+        .card:hover .card-img { filter: grayscale(0%); }
+        
+        .card-info { 
+            padding: 20px; 
+            background: linear-gradient(to top, #000, transparent); 
+            position: absolute; bottom: 0; width: 100%; text-align: center;
+        }
+        .card-info h3 { margin: 0; color: #fff; font-size: 1.6rem; text-shadow: 2px 2px 4px #000; }
+        .card-info p { color: var(--gold); margin: 5px 0 0; font-weight: bold; }
+
+        /* Managers */
+        .managers-section { padding: 60px 10%; background: #080808; text-align: center; }
+        .manager-grid { display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; margin-top: 40px; }
+        .manager-item img { width: 200px; height: 200px; border-radius: 50%; border: 4px solid var(--milan-red); object-fit: cover; }
+        .manager-item h4 { color: var(--gold); margin: 15px 0 5px; font-size: 1.5rem; }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none; justify-content: center; align-items: center; z-index: 2000;
+        }
+
+        .modal-content {
+            background: #1a1a1a; width: 85%; max-width: 650px;
+            padding: 40px; border-radius: 10px; border: 1px solid var(--gold);
+            position: relative; text-align: center;
+        }
+
+        .close-btn { position: absolute; top: 15px; right: 25px; font-size: 35px; cursor: pointer; color: #fff; }
+        .modal-body h2 { color: var(--milan-red); font-size: 2.8rem; margin: 0; }
+        .modal-body p { line-height: 1.8; color: var(--text-gray); margin: 25px 0; font-size: 1.15rem; }
+        
+        .stats-box { display: flex; justify-content: space-around; background: #111; padding: 20px; border-radius: 5px; }
+        .stat-item b { font-size: 2rem; color: #fff; display: block; }
+        .stat-item span { color: var(--milan-red); font-size: 0.8rem; font-weight: bold; }
+
+        footer { padding: 40px; text-align: center; background: #000; border-top: 1px solid #222; color: #444; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg" alt="Milan Logo" class="logo-img">
+            <span class="logo-text">AC MILAN LEGACY</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>ROSSONERI</h1>
+        <p>Huyền thoại về Quỷ đỏ thành Milan</p>
+    </section>
+
+    <div class="trophy-bar">
+        <div class="trophy-item">
+            <img src="https://upload.wikimedia.org/wikipedia/en/c/c3/European_Cup_trophy.png" alt="C1">
+            <span>7</span> Champions League
+        </div>
+        <div class="trophy-item">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Scudetto.svg/1200px-Scudetto.svg.png" alt="Scudetto" style="width:35px">
+            <span>19</span> Scudetto
+        </div>
+    </div>
+
+    <section class="legends-container">
+        <h2 class="section-title">Ngôi Đền Huyền Thoại</h2>
+        <div class="grid">
+            <div class="card" onclick="openModal('Paolo Maldini', 'Hậu vệ / Đội trưởng', 'Biểu tượng của lòng trung thành. Một hậu vệ hào hoa, người đã định nghĩa lại nghệ thuật phòng ngự đỉnh cao suốt 25 năm sự nghiệp tại San Siro.', '902', '33', '5')">
+                <div class="card-img" style="background-image: url('https://static.independent.co.uk/s3fs-public/thumbnails/image/2015/06/25/11/Paolo-Maldini.jpg')"></div>
+                <div class="card-info"><h3>Paolo Maldini</h3><p>Số 3 - Đội trưởng vĩnh cửu</p></div>
+            </div>
+
+            <div class="card" onclick="openModal('Marco van Basten', 'Tiền đạo', 'Thiên nga vùng Utrecht. Tác giả của những siêu phẩm vô tiền khoáng hậu và là chủ nhân của 3 Quả bóng vàng thế giới.', '201', '125', '2')">
+                <div class="card-img" style="background-image: url('https://i2-prod.mirror.co.uk/incoming/article22941162.ece/ALTERNATES/s1200d/0_Marco-van-Basten.jpg')"></div>
+                <div class="card-info"><h3>Van Basten</h3><p>Số 9 - Sát thủ hào hoa</p></div>
+            </div>
+
+            <div class="card" onclick="openModal('Ricardo Kaka', 'Tiền vệ tấn công', 'Thiên thần của San Siro. Với những bước chạy thanh thoát và tốc độ kinh ngạc, anh đã đưa Milan lên đỉnh châu Âu năm 2007.', '307', '104', '1')">
+                <div class="card-img" style="background-image: url('https://i2-prod.mirror.co.uk/incoming/article24578583.ece/ALTERNATES/s1200c/0_AC-Milan-v-Manchester-United-UEFA-Champions-League-Semi-Final-Second-Leg.jpg')"></div>
+                <div class="card-info"><h3>Ricardo Kaká</h3><p>Số 22 - Thiên thần</p></div>
+            </div>
+
+            <div class="card" onclick="openModal('Franco Baresi', 'Hậu vệ quét', 'Thủ lĩnh thép của hàng phòng ngự bất bại. Người đã dành trọn cuộc đời cho Milan và khiến số áo 6 trở thành bất tử.', '719', '33', '3')">
+                <div class="card-img" style="background-image: url('https://www.thesportsman.com/media/images/admin/football/BaresiJPG.jpg')"></div>
+                <div class="card-info"><h3>Franco Baresi</h3><p>Số 6 - Thủ lĩnh thép</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="managers-section">
+        <h2 class="section-title">Kiến Trúc Sư Trưởng</h2>
+        <div class="manager-grid">
+            <div class="manager-item">
+                <img src="https://static.independent.co.uk/s3fs-public/thumbnails/image/2014/10/24/20/sacchi.jpg" alt="Sacchi">
+                <h4>Arrigo Sacchi</h4>
+                <p>Người thay đổi lịch sử bóng đá</p>
+            </div>
+            <div class="manager-item">
+                <img src="https://i2-prod.mirror.co.uk/incoming/article10313883.ece/ALTERNATES/s1200d/Carlo-Ancelotti.jpg" alt="Ancelotti">
+                <h4>Carlo Ancelotti</h4>
+                <p>Vị vua của những danh hiệu</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="playerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <h2 id="modalName">Tên</h2>
+                <h4 id="modalPos" style="color:var(--gold)">Vị trí</h4>
+                <p id="modalDesc">Mô tả...</p>
+                <div class="stats-box">
+                    <div class="stat-item"><b id="statMatches">0</b><span>TRẬN</span></div>
+                    <div class="stat-item"><b id="statGoals">0</b><span>BÀN</span></div>
+                    <div class="stat-item"><b id="statC1">0</b><span>CÚP C1</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 AC MILAN LEGACY | FORZA MILAN SEMPRE!</p>
+    </footer>
+
+    <script>
+        function openModal(name, pos, desc, matches, goals, c1) {
+            document.getElementById('modalName').innerText = name;
+            document.getElementById('modalPos').innerText = pos;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('statMatches').innerText = matches;
+            document.getElementById('statGoals').innerText = goals;
+            document.getElementById('statC1').innerText = c1;
+            document.getElementById('playerModal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('playerModal').style.display = 'none'; }
+        window.onclick = function(e) { if(e.target == document.getElementById('playerModal')) closeModal(); }
+    </script>
+</body>
+</html>
